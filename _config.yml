@@ -1,0 +1,45 @@
+title: sys0ne
+tagline: 安全研究 · 工程实践 · 日常记录
+description: >-
+  sys0ne 的个人博客，记录安全研究、工程实践与日常思考。
+url: "https://lzhcxy.github.io"
+baseurl: ""
+lang: zh-CN
+timezone: Asia/Shanghai
+
+author:
+  name: sys0ne
+  github: lzhcxy
+
+github_username: lzhcxy
+avatar: /assets/images/avatar.jpg
+
+permalink: /writing/:year/:month/:day/:title/
+markdown: kramdown
+highlighter: rouge
+excerpt_separator: <!--more-->
+strict_front_matter: true
+
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+
+feed:
+  path: feed.xml
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: page
+
+exclude:
+  - README.md
+  - vendor
+  - .DS_Store

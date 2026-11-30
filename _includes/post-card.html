@@ -1,0 +1,12 @@
+<article class="post-card">
+  <div class="post-card-meta">
+    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+    {% if post.categories.size > 0 %}
+      <span class="meta-divider" aria-hidden="true">/</span>
+      <span>{{ post.categories | join: " · " }}</span>
+    {% endif %}
+  </div>
+  <h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+  <p class="post-card-summary">{{ post.excerpt | strip_html | normalize_whitespace | truncate: 170 }}</p>
+  <a class="read-more" href="{{ post.url | relative_url }}" aria-label="阅读全文：{{ post.title | escape }}">阅读全文 <span aria-hidden="true">→</span></a>
+</article>

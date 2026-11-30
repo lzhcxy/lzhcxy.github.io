@@ -1,0 +1,52 @@
+---
+layout: default
+---
+<article class="article-shell container">
+  <header class="article-header">
+    <a class="back-link" href="{{ '/articles/' | relative_url }}"><span aria-hidden="true">←</span> 返回文章列表</a>
+    <div class="post-card-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time>
+      {% if page.categories.size > 0 %}
+        <span class="meta-divider" aria-hidden="true">/</span>
+        <span>{{ page.categories | join: " · " }}</span>
+      {% endif %}
+      <span class="meta-divider" aria-hidden="true">/</span>
+      <span>{{ content | number_of_words | divided_by: 250 | plus: 1 }} 分钟阅读</span>
+    </div>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.description %}
+      <p class="article-deck">{{ page.description | escape }}</p>
+    {% endif %}
+    {% if page.tags.size > 0 %}
+      <ul class="tag-list" aria-label="文章标签">
+        {% for tag in page.tags %}
+          <li>{{ tag }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </header>
+
+  <div class="article-content">
+    {{ content }}
+  </div>
+
+  <footer class="article-footer">
+    <span>写于 {{ page.date | date: "%Y 年 %m 月 %d 日" }}</span>
+    <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener noreferrer">在 GitHub 关注我 <span aria-hidden="true">↗</span></a>
+  </footer>
+
+  <nav class="post-navigation" aria-label="上一篇和下一篇">
+    {% if page.previous %}
+      <a class="post-nav-item" href="{{ page.previous.url | relative_url }}">
+        <span>上一篇</span>
+        <strong>{{ page.previous.title | escape }}</strong>
+      </a>
+    {% endif %}
+    {% if page.next %}
+      <a class="post-nav-item post-nav-next" href="{{ page.next.url | relative_url }}">
+        <span>下一篇</span>
+        <strong>{{ page.next.title | escape }}</strong>
+      </a>
+    {% endif %}
+  </nav>
+</article>

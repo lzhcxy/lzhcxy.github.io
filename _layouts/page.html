@@ -1,0 +1,15 @@
+---
+layout: default
+---
+<section class="page-shell container">
+  <header class="page-header">
+    <p class="eyebrow">Page</p>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.description %}
+      <p class="page-deck">{{ page.description | escape }}</p>
+    {% endif %}
+  </header>
+  <div class="article-content page-content">
+    {{ content }}
+  </div>
+</section>
