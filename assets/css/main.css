@@ -811,10 +811,14 @@ button {
 }
 
 .article-content table {
+  display: block;
   width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
   margin: 1.8rem 0;
   border-collapse: collapse;
   font-size: 0.9rem;
+  -webkit-overflow-scrolling: touch;
 }
 
 .article-content th,
@@ -822,6 +826,7 @@ button {
   padding: 0.7rem 0.8rem;
   border: 1px solid var(--line);
   text-align: left;
+  word-break: break-word;
 }
 
 .article-content th {
